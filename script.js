@@ -1,4 +1,4 @@
-// Mobile menu, sliding row, screenshot viewer and copy-email button. No dependencies.
+// Mobile menu, local clock, screenshot viewer and copy-email button. No dependencies.
 
 const W = 'images/work/';
 
@@ -21,8 +21,8 @@ const galleries = {
 
 const viewer = document.getElementById('viewer');
 const img = viewer.querySelector('.viewer__img');
-const title = viewer.querySelector('.viewer__judul');
-const count = viewer.querySelector('.viewer__hitung');
+const title = viewer.querySelector('.viewer__title');
+const count = viewer.querySelector('.viewer__count');
 let current = null;
 let index = 0;
 
@@ -91,32 +91,21 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
 const toggle = document.querySelector('.nav__toggle');
 const nav = document.getElementById('nav');
 function setMenu(open) {
-  if (open) nav.dataset.buka = '1';
-  else delete nav.dataset.buka;
+  if (open) nav.dataset.open = '1';
+  else delete nav.dataset.open;
   toggle.setAttribute('aria-expanded', String(open));
   toggle.textContent = open ? 'Close' : 'Menu';
 }
-toggle.addEventListener('click', () => setMenu(nav.dataset.buka !== '1'));
+toggle.addEventListener('click', () => setMenu(nav.dataset.open !== '1'));
 nav.addEventListener('click', (e) => {
   if (e.target.closest('a')) setMenu(false);
 });
 
-// Sliding row
-document.querySelectorAll('[data-geser]').forEach((box) => {
-  const track = box.querySelector('.geser__jalur');
-  const [prev, next] = box.querySelectorAll('[data-arah]');
-  const step = () => {
-    const card = track.firstElementChild;
-    return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-  };
-  const update = () => {
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  };
-  box.querySelectorAll('[data-arah]').forEach((btn) => {
-    btn.addEventListener('click', () => track.scrollBy({ left: step() * Number(btn.dataset.arah), behavior: 'smooth' }));
-  });
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
+// Local time in Indonesia (WIB, GMT+7), shown on the portrait
+const clock = document.querySelector('[data-clock]');
+if (clock) {
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' });
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 20000);
+}
