@@ -1,4 +1,4 @@
-// Screenshot viewer and copy-email button. No dependencies.
+// Mobile menu, sliding row, screenshot viewer and copy-email button. No dependencies.
 
 const W = 'images/work/';
 
@@ -20,9 +20,9 @@ const galleries = {
 };
 
 const viewer = document.getElementById('viewer');
-const img = viewer.querySelector('.viewer-img');
-const title = viewer.querySelector('.viewer-title');
-const count = viewer.querySelector('.viewer-count');
+const img = viewer.querySelector('.viewer__img');
+const title = viewer.querySelector('.viewer__judul');
+const count = viewer.querySelector('.viewer__hitung');
 let current = null;
 let index = 0;
 
@@ -78,11 +78,45 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.textContent = 'Copied';
       btn.classList.add('is-done');
     } catch {
-      btn.textContent = 'Press and hold the address to copy';
+      btn.textContent = 'Copy failed';
     }
     setTimeout(() => {
       btn.textContent = label;
       btn.classList.remove('is-done');
     }, 2200);
   });
+});
+
+// Mobile menu
+const toggle = document.querySelector('.nav__toggle');
+const nav = document.getElementById('nav');
+function setMenu(open) {
+  if (open) nav.dataset.buka = '1';
+  else delete nav.dataset.buka;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? 'Close' : 'Menu';
+}
+toggle.addEventListener('click', () => setMenu(nav.dataset.buka !== '1'));
+nav.addEventListener('click', (e) => {
+  if (e.target.closest('a')) setMenu(false);
+});
+
+// Sliding row
+document.querySelectorAll('[data-geser]').forEach((box) => {
+  const track = box.querySelector('.geser__jalur');
+  const [prev, next] = box.querySelectorAll('[data-arah]');
+  const step = () => {
+    const card = track.firstElementChild;
+    return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+  };
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  };
+  box.querySelectorAll('[data-arah]').forEach((btn) => {
+    btn.addEventListener('click', () => track.scrollBy({ left: step() * Number(btn.dataset.arah), behavior: 'smooth' }));
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 });
