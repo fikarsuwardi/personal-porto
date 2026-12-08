@@ -1,186 +1,88 @@
-const listProjects = [
-  {
-    id: 1,
-    name: "Kasir Super",
-    category: "mobile",
-    images: [
-      "images/project/kasir/beranda.png",
-      "images/project/kasir/produk.png",
-      "images/project/kasir/transaksi.png",
-      "images/project/kasir/lainnya.png",
-    ],
-    desc: "A cashier application for businesses to process sales transactions, manage inventory, and generate sales reports efficiently.",
-    repo: "https://github.com/fikarsuwardi/my_kasir_super",
-    link: "https://kasirsuper-demo.vercel.app/",
-    techStack: ["Flutter", "Firebase", "Bloc", "Dio"],
-  },
-  {
-    id: 3,
-    name: "Workflow Catatan Belanja",
-    category: "workflow",
-    images: [
-      "images/project/workflow catatan belanja/workflow.png",
-      "images/project/workflow catatan belanja/demo-workflow.jpg",
-    ],
-    desc: "An automated shopping expense tracker built with n8n. Supports receipt scanning via OpenAI vision, manual input via Telegram bot, and generates expense reports stored in Google Sheets.",
-    repo: "",
-    link: "",
-    techStack: ["n8n", "OpenAI", "Google Sheets", "Telegram Bot"],
-  },
-  {
-    id: 7,
-    name: "Alnico Agency Partner Dashboard",
-    category: "web",
-    images: [
-      "images/project/alnico agency/alnico1.png",
-      "images/project/alnico agency/alnico2.png",
-    ],
-    desc: "Internal web app for managing and monitoring agency partner performance. Features a KPI dashboard with metrics like client renewal rate, satisfaction scores, and active accounts. Also includes client management, renewal tracking, and an admin panel for departments and users.",
-    repo: "",
-    link: "",
-    techStack: ["Next.js", "Lark"],
-  },
-  {
-    id: 6,
-    name: "Carlyle Financial",
-    category: "web",
-    images: [
-      "images/project/carlylefinancial/carly1.png",
-      "images/project/carlylefinancial/carly2.png",
-    ],
-    desc: "A mortgage lending platform specializing in jumbo home loans in California.",
-    repo: "",
-    link: "https://www.carlylefinancial.com/",
-    techStack: ["WordPress", "Strapi", "SEO"],
-  },
-  {
-    id: 5,
-    name: "Choque Carro",
-    category: "web",
-    images: [
-      "images/project/choque carro/cc1.png",
-      "images/project/choque carro/cc2.png",
-    ],
-    desc: "A legal services website connecting car accident victims in California with Spanish speaking lawyers.",
-    repo: "",
-    link: "https://choquecarro.com/",
-    techStack: ["WordPress", "Strapi"],
-  },
-  {
-    id: 4,
-    name: "Corebridge Solutions",
-    category: "web",
-    images: [
-      "images/project/corebridge solutions/corebridge1.png",
-      "images/project/corebridge solutions/corebridge2.png",
-    ],
-    desc: "Company profile website for Corebridge Solutions Corporation, a software solutions company. Built with modern web technologies and deployed to production.",
-    repo: "",
-    link: "https://www.corebridgesolutions.com/",
-    techStack: ["Next.js", "Strapi", "SEO"],
-  },
-  {
-    id: 2,
-    name: "Movie List",
-    category: "web",
-    images: [
-      "images/project/movieList/movieFikar.jpeg",
-      "images/project/movieList/detailMovie.png",
-      "images/project/movieList/listActor.png",
-      "images/project/movieList/detailActor.png",
-    ],
-    desc: "A web application that shows a list of popular movies and actor details.",
-    repo: "https://github.com/fikarsuwardi/movie-fikar-vue",
-    link: "https://movie-fikar-vue.web.app/",
-    techStack: ["Vue", "Pinia", "Tailwind"],
-  },
-];
+// Screenshot viewer and copy-email button. No dependencies.
 
-function loadProjects() {
-  const container = document.getElementById("project-cards");
+const W = 'images/work/';
 
-  listProjects.forEach((project) => {
-    const col = document.createElement("div");
-    col.classList.add("col-12", "col-md-6", "mb-4");
+const galleries = {
+  klikka: { name: 'Klikka', images: ['klikka-1'] },
+  aurne: { name: 'AURNE', images: ['aurne-1', 'aurne-2', 'aurne-3'] },
+  alnico: { name: 'Alnico Agency Partner Dashboard', images: ['alnico-1', 'alnico-2'] },
+  kasir: { name: 'Kasir Super', images: ['kasir-1', 'kasir-2', 'kasir-3', 'kasir-4', 'kasir-5'] },
+  carlyle: { name: 'Carlyle Financial', images: ['carlyle-1', 'carlyle-2'] },
+  workflow: { name: 'Shopping expense tracker', images: ['workflow-1', 'workflow-2'] },
+  choque: { name: 'Choque Carro', images: ['choque-1', 'choque-2'] },
+  ayuda: { name: 'Ayuda con Lesiones', images: ['ayuda-1', 'ayuda-2', 'ayuda-3'] },
+  corebridge: { name: 'Corebridge Solutions', images: ['corebridge-1', 'corebridge-2'] },
+  msf: { name: 'Move to South Florida', images: ['msf-1'] },
+  intervention: { name: 'Get an Intervention', images: ['intervention-1', 'intervention-2', 'intervention-3'] },
+  kevin: { name: 'Kevin Sanjaya', images: ['kevin-1', 'kevin-2', 'kevin-3'] },
+  putri: { name: 'Putri Berlian', images: ['putri-1', 'putri-2', 'putri-3'] },
+  movie: { name: 'Movie List', images: ['movie-1', 'movie-2', 'movie-3', 'movie-4'] },
+};
 
-    const carouselId = `carousel-${project.id}`;
+const viewer = document.getElementById('viewer');
+const img = viewer.querySelector('.viewer-img');
+const title = viewer.querySelector('.viewer-title');
+const count = viewer.querySelector('.viewer-count');
+let current = null;
+let index = 0;
 
-    const indicators = project.images
-      .map((_, i) => `<li data-target="#${carouselId}" data-slide-to="${i}" ${i === 0 ? 'class="active"' : ''}></li>`)
-      .join("");
+function show(i) {
+  const list = current.images;
+  index = (i + list.length) % list.length;
+  img.src = W + list[index] + '.webp';
+  img.alt = `${current.name}, screenshot ${index + 1} of ${list.length}`;
+  count.textContent = list.length > 1 ? `${index + 1} of ${list.length}` : '';
+}
 
-    const slides = project.images
-      .map((img, i) => `
-        <div class="carousel-item ${i === 0 ? 'active' : ''}">
-          <img src="${img}" alt="${project.name} screenshot ${i + 1}" class="carousel-zoomable" style="cursor:zoom-in;" />
-        </div>`)
-      .join("");
+function open(key) {
+  current = galleries[key];
+  if (!current) return;
+  title.textContent = current.name;
+  viewer.toggleAttribute('data-single', current.images.length < 2);
+  show(0);
+  if (typeof viewer.showModal === 'function') {
+    viewer.showModal();
+  } else {
+    window.open(img.src, '_blank', 'noopener');
+  }
+}
 
-    const techBadges = project.techStack
-      .map((t) => `<span class="project-tech-badge">${t}</span>`)
-      .join("");
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-gallery]');
+  if (trigger) open(trigger.dataset.gallery);
+});
 
-    col.innerHTML = `
-      <div class="project-card">
-        <div id="${carouselId}" class="carousel slide project-carousel" data-ride="carousel" data-interval="3000">
-          <ol class="carousel-indicators">${indicators}</ol>
-          <div class="carousel-inner">${slides}</div>
-          <a class="carousel-control-prev" href="#${carouselId}" role="button" data-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-          </a>
-          <a class="carousel-control-next" href="#${carouselId}" role="button" data-slide="next">
-            <span class="carousel-control-next-icon"></span>
-          </a>
-        </div>
-        <div class="project-card-body">
-          <span class="project-category ${project.category}">${project.category === 'mobile' ? 'Mobile' : project.category === 'workflow' ? 'Workflow' : 'Web'}</span>
-          <h5>${project.name}</h5>
-          <p class="project-desc">${project.desc}</p>
-          <div class="project-tech-badges">${techBadges}</div>
-          <div class="project-actions">
-            ${project.repo ? `<a href="${project.repo}" class="btn btn-primary" target="_blank"><i class="fab fa-github mr-1"></i>GitHub</a>` : ''}
-            ${project.link ? `<a href="${project.link}" class="btn btn-outline-primary" target="_blank"><i class="fas fa-external-link-alt mr-1"></i>Website</a>` : ''}
-          </div>
-        </div>
-      </div>
-    `;
-    container.appendChild(col);
+viewer.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'close') viewer.close();
+  else if (act === 'prev') show(index - 1);
+  else if (act === 'next') show(index + 1);
+  else if (e.target === viewer) viewer.close(); // click on the backdrop
+});
+
+viewer.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') show(index - 1);
+  if (e.key === 'ArrowRight') show(index + 1);
+});
+
+viewer.addEventListener('close', () => {
+  img.removeAttribute('src');
+});
+
+// Copy email
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  const label = btn.textContent;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-done');
+    } catch {
+      btn.textContent = 'Press and hold the address to copy';
+    }
+    setTimeout(() => {
+      btn.textContent = label;
+      btn.classList.remove('is-done');
+    }, 2200);
   });
-}
-
-loadProjects();
-
-var modalImages = [];
-var modalIndex = 0;
-
-function updateModal(index) {
-  modalIndex = index;
-  $('#modalImage').attr('src', modalImages[modalIndex]);
-  $('#modalCounter').text((modalIndex + 1) + ' / ' + modalImages.length);
-  $('#modalPrev').toggle(modalImages.length > 1);
-  $('#modalNext').toggle(modalImages.length > 1);
-}
-
-$(document).on('click', '.carousel-zoomable', function () {
-  var src = $(this).attr('src');
-  var projectId = $(this).closest('.carousel').attr('id').replace('carousel-', '');
-  var project = listProjects.find(function (p) { return String(p.id) === String(projectId); });
-  modalImages = project ? project.images : [src];
-  var idx = modalImages.indexOf(src);
-  updateModal(idx >= 0 ? idx : 0);
-  $('#imageModal').modal('show');
-});
-
-$('#modalPrev').on('click', function () {
-  updateModal((modalIndex - 1 + modalImages.length) % modalImages.length);
-});
-
-$('#modalNext').on('click', function () {
-  updateModal((modalIndex + 1) % modalImages.length);
-});
-
-$(document).on('keydown', function (e) {
-  if (!$('#imageModal').hasClass('show')) return;
-  if (e.key === 'ArrowLeft') updateModal((modalIndex - 1 + modalImages.length) % modalImages.length);
-  if (e.key === 'ArrowRight') updateModal((modalIndex + 1) % modalImages.length);
 });

@@ -2,885 +2,463 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fikar Suwardi | Software Engineer</title>
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-  <meta http-equiv='cache-control' content='no-cache'>
-  <meta http-equiv='expires' content='0'>
-  <meta http-equiv='pragma' content='no-cache'>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-light: #3b82f6;
-      --dark: #0f172a;
-      --dark-2: #1e293b;
-      --gray-50: #f8fafc;
-      --gray-100: #f1f5f9;
-      --gray-200: #e2e8f0;
-      --text: #1e293b;
-      --text-muted: #64748b;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      color: var(--text);
-      background: var(--gray-50);
-    }
-
-    /* ── Navbar ── */
-    .navbar {
-      background: #fff !important;
-      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
-      padding: 0.75rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .navbar-brand {
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--primary) !important;
-      letter-spacing: -0.5px;
-    }
-
-    .nav-link {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text) !important;
-      padding: 0.5rem 0.75rem !important;
-      border-radius: 6px;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-link:hover {
-      background: var(--gray-100);
-      color: var(--primary) !important;
-    }
-
-    /* ── Hero ── */
-    #hero {
-      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #hero::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
-      top: -100px;
-      right: -100px;
-      border-radius: 50%;
-    }
-
-    #hero::after {
-      content: '';
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-      bottom: -50px;
-      left: -50px;
-      border-radius: 50%;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-avatar {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid rgba(255, 255, 255, 0.15);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-greeting {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--primary-light);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-name {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.5rem;
-      line-height: 1.1;
-    }
-
-    .hero-title {
-      font-size: 1.125rem;
-      font-weight: 400;
-      color: #94a3b8;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-bio {
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
-
-    .hero-actions .btn {
-      padding: 0.65rem 1.75rem;
-      border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .hero-actions .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .btn-outline-light:hover {
-      color: var(--dark) !important;
-    }
-
-    /* ── Section Shared ── */
-    section {
-      padding: 5rem 0;
-    }
-
-    section:nth-child(even) {
-      background: #fff;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-divider {
-      width: 48px;
-      height: 4px;
-      background: var(--primary);
-      border-radius: 2px;
-      margin: 0 auto 3rem;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .section-header .section-divider {
-      margin-top: 0.75rem;
-    }
-
-    /* ── Skills ── */
-    .skill-category {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-      height: 100%;
-      border-top: 3px solid var(--primary);
-    }
-
-    .skill-category h5 {
-      font-weight: 600;
-      font-size: 0.875rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    .skill-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-badge {
-      background: var(--gray-100);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.825rem;
-      font-weight: 500;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .skill-badge:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* ── Education / Course cards ── */
-    .edu-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-      border-left: 4px solid var(--primary);
-    }
-
-    .edu-card img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .edu-card-body h5 {
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .edu-card-body .institution {
-      font-weight: 500;
-      color: var(--primary);
-      font-size: 0.9rem;
-      margin-bottom: 0.15rem;
-    }
-
-    .edu-card-body .location,
-    .edu-card-body .period {
-      font-size: 0.825rem;
-      color: var(--text-muted);
-      margin-bottom: 0.15rem;
-    }
-
-    .edu-card-body .description {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-      margin-bottom: 0;
-    }
-
-    /* ── Experience ── */
-    .exp-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .exp-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .exp-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: var(--gray-100);
-      border: 1px solid var(--gray-200);
-    }
-
-    .exp-body h4 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .exp-body .exp-role {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.2rem 0.65rem;
-      border-radius: 20px;
-      margin-bottom: 0.5rem;
-    }
-
-    .exp-body .exp-meta {
-      font-size: 0.825rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .exp-body ul {
-      padding-left: 1.2rem;
-      margin-bottom: 0;
-    }
-
-    .exp-body ul li {
-      font-size: 0.875rem;
-      color: #475569;
-      margin-bottom: 0.3rem;
-    }
-
-    @media (max-width: 576px) {
-      .exp-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .exp-logo {
-        width: 56px;
-        height: 56px;
-      }
-
-      .edu-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* ── Project Cards ── */
-    .project-card {
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.13);
-    }
-
-    .project-carousel .carousel-item img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-carousel .carousel-control-prev,
-    .project-carousel .carousel-control-next {
-      width: 2rem;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .project-card:hover .carousel-control-prev,
-    .project-card:hover .carousel-control-next {
-      opacity: 1;
-    }
-
-    .project-carousel .carousel-control-prev-icon,
-    .project-carousel .carousel-control-next-icon {
-      width: 1.25rem;
-      height: 1.25rem;
-      filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px rgba(0, 0, 0, 0.7));
-    }
-
-    .project-carousel .carousel-indicators {
-      margin-bottom: 0.35rem;
-    }
-
-    .project-carousel .carousel-indicators li {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.6);
-    }
-
-    .project-carousel .carousel-indicators li.active {
-      background: #fff;
-    }
-
-    .project-card-body {
-      padding: 1.25rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-category {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 20px;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-category.mobile {
-      background: rgba(16, 185, 129, 0.1);
-      color: #059669;
-    }
-
-    .project-category.web {
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--primary);
-    }
-
-    .project-category.workflow {
-      background: rgba(245, 158, 11, 0.1);
-      color: #d97706;
-    }
-
-    .project-card-body h5 {
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .project-card-body .project-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      flex-grow: 1;
-      margin-bottom: 1rem;
-      line-height: 1.6;
-    }
-
-    .project-tech-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 1rem;
-    }
-
-    .project-tech-badge {
-      font-size: 0.72rem;
-      font-weight: 500;
-      background: var(--gray-100);
-      color: var(--text-muted);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    .project-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .project-actions .btn {
-      font-size: 0.8rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    /* ── Contact ── */
-    #contact {
-      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
-      text-align: center;
-    }
-
-    #contact h2 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.75rem;
-    }
-
-    #contact p {
-      color: #94a3b8;
-      margin-bottom: 2rem;
-      font-size: 1rem;
-    }
-
-    #contact .btn {
-      padding: 0.75rem 2rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    #contact .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
-    }
-
-    /* ── Footer ── */
-    footer {
-      background: var(--dark) !important;
-      padding: 2rem 0;
-    }
-
-    footer a {
-      transition: color 0.2s, transform 0.2s;
-      display: inline-block;
-    }
-
-    footer a:hover {
-      color: var(--primary-light) !important;
-      transform: translateY(-2px);
-    }
-
-    footer p {
-      font-size: 0.825rem;
-      color: #475569;
-      margin-top: 1rem;
-      margin-bottom: 0;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zulfikar Suwardi, full stack developer</title>
+  <meta name="description" content="Zulfikar (Fikar) Suwardi builds web apps, APIs and internal tools for teams in Singapore, the Philippines and Indonesia, and runs Ciptasa, a web studio for business owners.">
+  <meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14181C" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://fikarsuwardii.web.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fikarsuwardii.web.app/">
+  <meta property="og:title" content="Zulfikar Suwardi, full stack developer">
+  <meta property="og:description" content="Web apps, APIs and internal tools for teams in Singapore, the Philippines and Indonesia. Founder of Ciptasa.">
+  <meta property="og:image" content="https://fikarsuwardii.web.app/images/work/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg">
-    <a class="navbar-brand" href="#">Fikar</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <a class="skip" href="#ciptasa">Skip to content</a>
 
-  <!-- Hero -->
-  <section id="hero">
-    <div class="hero-content">
-      <img src="images/fikar.jpg" alt="Profile Photo" class="hero-avatar" />
-      <p class="hero-greeting">Hello, I'm</p>
-      <h1 class="hero-name">Fikar Suwardi</h1>
-      <p class="hero-title">Software Engineer</p>
-      <p class="hero-bio">
-        Full Stack Developer with experience building scalable backend services,
-        responsive frontends, and production-grade systems using .NET, Java, Node.js, React/Next.js, and Flutter.
-        Experienced working with international clients across Singapore, Philippines, and beyond.
-      </p>
-      <div class="hero-actions d-flex justify-content-center flex-wrap" style="gap: 0.75rem;">
-        <a href="#contact" class="btn btn-primary">Get In Touch</a>
-        <a href="#projects" class="btn btn-outline-light">View Projects</a>
-      </div>
-    </div>
-  </section>
+  <header class="top wrap">
+    <a class="top-name" href="#">Fikar Suwardi</a>
+    <nav aria-label="Sections">
+      <a href="#ciptasa">Ciptasa</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <!-- Skills -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">What I work with</p>
-        <h2 class="section-title">Skills</h2>
-        <div class="section-divider"></div>
+  <main>
+    <!-- Hero: drawn as an engineering sheet, with the title block in the corner -->
+    <section class="wrap" aria-labelledby="name">
+      <div class="sheet">
+          <div class="name-block">
+            <h1 id="name" class="name">Zulfikar <span>Suwardi</span></h1>
+            <p class="dim">
+              <span class="dim-text">Since 2022, 7 companies in 3 countries</span>
+              <span class="dim-line" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <div class="intro">
+            <p>
+              Most people call me Fikar. I build web apps, APIs and internal tools, mostly remote
+              for teams in Singapore, the Philippines and Indonesia.
+            </p>
+            <p>
+              I trained as a mechanical engineer and supervised a beverage production line before
+              moving into software in 2022. Today I also run <a href="#ciptasa">Ciptasa</a>, a small
+              studio that builds websites for business owners.
+            </p>
+            <p class="actions">
+              <a class="btn" href="mailto:fikarsuwardi@gmail.com">Email me</a>
+              <a class="link" href="https://www.linkedin.com/in/zulfikar-suwardi/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="link" href="https://github.com/fikarsuwardi" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+
+        <dl class="titleblock">
+          <div class="tb-photo">
+            <img src="images/work/fikar.webp" width="480" height="480" alt="Portrait of Fikar Suwardi">
+          </div>
+          <div class="tb-cell">
+            <dt>Role</dt>
+            <dd>Full stack developer</dd>
+          </div>
+          <div class="tb-cell">
+            <dt>Based in</dt>
+            <dd>Indonesia, GMT+7</dd>
+          </div>
+          <div class="tb-cell tb-wide">
+            <dt>Works with</dt>
+            <dd>Node.js, .NET, Java, React, Next.js, Flutter</dd>
+          </div>
+          <div class="tb-cell">
+            <dt>Company</dt>
+            <dd><a href="https://www.ciptasa.com/" target="_blank" rel="noopener">PT Cipta Asa Digital</a></dd>
+          </div>
+          <div class="tb-cell">
+            <dt>Status</dt>
+            <dd>Open to remote roles and projects</dd>
+          </div>
+          <div class="tb-cell">
+            <dt>Drawn by</dt>
+            <dd>Z. Suwardi</dd>
+          </div>
+          <div class="tb-cell">
+            <dt>Revised</dt>
+            <dd><time datetime="2026-12">December 2026</time></dd>
+          </div>
+        </dl>
       </div>
-      <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="skill-category">
-            <h5><i class="fas fa-code mr-2"></i>Languages</h5>
-            <div class="skill-badges">
-              <span class="skill-badge">JavaScript</span>
-              <span class="skill-badge">C#</span>
-              <span class="skill-badge">Java</span>
-              <span class="skill-badge">Dart</span>
-              <span class="skill-badge">HTML & CSS</span>
-              <span class="skill-badge">SQL</span>
-              <span class="skill-badge">Swift</span>
+    </section>
+
+    <!-- Ciptasa -->
+    <section id="ciptasa" class="band" aria-labelledby="ciptasa-h">
+      <div class="wrap">
+        <div class="ciptasa-head">
+          <picture>
+            <source srcset="images/work/ciptasa-logo-latar-gelap.svg" media="(prefers-color-scheme: dark)">
+            <img class="ciptasa-logo" src="images/work/ciptasa-logo.svg" width="137" height="36" alt="Ciptasa">
+          </picture>
+          <div>
+            <h2 id="ciptasa-h">I run Ciptasa, a small web studio.</h2>
+            <p class="lede">
+              PT Cipta Asa Digital, Ciptasa for short, builds websites for business owners who want
+              to be easier to find: a company profile, a landing page for ads, or a catalog, shop and
+              blog they update themselves. I handle each build end to end, from the first chat to launch.
+            </p>
+            <p class="ciptasa-links">
+              <a class="btn" href="https://www.ciptasa.com/" target="_blank" rel="noopener">Visit ciptasa.com</a>
+              <a class="link" href="https://www.ciptasa.com/game/" target="_blank" rel="noopener">Ciptasa Games</a>
+              <span class="muted">four small browser games I made, free to play</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <figure class="work">
+            <button class="shot" type="button" data-gallery="klikka" aria-label="View screenshot of Klikka">
+              <img src="images/work/klikka-1-sm.webp" srcset="images/work/klikka-1-sm.webp 700w, images/work/klikka-1.webp 1400w" sizes="(min-width: 960px) 560px, 100vw" width="1400" height="875" alt="Klikka home page" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>Klikka</h3>
+              <p>Website for a Meta ads agency that works with skincare brands. Service and package pages, plus a blog written from an admin page that publishes on its own and is built to be found on Google.</p>
+              <p class="meta">Built with HTML, JavaScript, Firebase, GitHub Actions</p>
+              <p class="go"><a href="https://klikkacreative.com" target="_blank" rel="noopener">klikkacreative.com</a></p>
+            </figcaption>
+          </figure>
+
+          <figure class="work">
+            <button class="shot" type="button" data-gallery="aurne" aria-label="View screenshots of AURNE">
+              <img src="images/work/aurne-1-sm.webp" srcset="images/work/aurne-1-sm.webp 800w, images/work/aurne-1.webp 1600w" sizes="(min-width: 960px) 560px, 100vw" width="1600" height="805" alt="AURNE store home page" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>AURNE</h3>
+              <p>Online store for a fashion brand. Product catalog, cart, promo banners and voucher codes, all managed by the brand owner.</p>
+              <p class="meta">Built with HTML, CSS, JavaScript</p>
+              <p class="go"><a href="https://aurne.site" target="_blank" rel="noopener">aurne.site</a></p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section id="work" class="wrap section" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <p class="lede">From past roles and my own projects. Select a screenshot to see more of it.</p>
+
+      <div class="work-grid">
+        <figure class="work">
+          <button class="shot" type="button" data-gallery="alnico" aria-label="View screenshots of Alnico Agency Partner Dashboard">
+            <img src="images/work/alnico-1-sm.webp" srcset="images/work/alnico-1-sm.webp 800w, images/work/alnico-1.webp 1600w" sizes="(min-width: 960px) 560px, 100vw" width="1600" height="1000" alt="Alnico partner dashboard with KPI charts" loading="lazy">
+          </button>
+          <figcaption>
+            <h3>Alnico Agency Partner Dashboard</h3>
+            <p>Internal web app for tracking agency partner performance. KPI dashboard for renewal rate, satisfaction and active accounts, client and renewal tracking, and an admin panel for departments and users.</p>
+            <p class="meta">Built with Next.js, Lark</p>
+          </figcaption>
+        </figure>
+
+        <figure class="work">
+          <button class="shot shot-phones" type="button" data-gallery="kasir" aria-label="View screenshots of Kasir Super">
+            <img src="images/work/kasir-1-sm.webp" width="360" height="760" alt="Kasir Super home screen" loading="lazy">
+            <img src="images/work/kasir-2-sm.webp" width="360" height="760" alt="Kasir Super product list" loading="lazy">
+            <img src="images/work/kasir-3-sm.webp" width="360" height="760" alt="Kasir Super transactions" loading="lazy">
+          </button>
+          <figcaption>
+            <h3>Kasir Super</h3>
+            <p>Point of sale app for small shops. Ring up sales, manage stock, and read sales reports from a phone.</p>
+            <p class="meta">Built with Flutter, Firebase, Bloc, Dio</p>
+            <p class="go"><a href="https://github.com/fikarsuwardi/my_kasir_super" target="_blank" rel="noopener">Source on GitHub</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="work">
+          <button class="shot" type="button" data-gallery="carlyle" aria-label="View screenshots of Carlyle Financial">
+            <img src="images/work/carlyle-1-sm.webp" srcset="images/work/carlyle-1-sm.webp 800w, images/work/carlyle-1.webp 1600w" sizes="(min-width: 960px) 560px, 100vw" width="1600" height="999" alt="Carlyle Financial home page" loading="lazy">
+          </button>
+          <figcaption>
+            <h3>Carlyle Financial</h3>
+            <p>Site for a California mortgage lender that specializes in jumbo home loans, built to rank in search.</p>
+            <p class="meta">Built with WordPress, Strapi</p>
+            <p class="go"><a href="https://www.carlylefinancial.com/" target="_blank" rel="noopener">carlylefinancial.com</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="work">
+          <button class="shot" type="button" data-gallery="workflow" aria-label="View screenshots of the shopping expense tracker">
+            <img src="images/work/workflow-1-sm.webp" srcset="images/work/workflow-1-sm.webp 800w, images/work/workflow-1.webp 1600w" sizes="(min-width: 960px) 560px, 100vw" width="1600" height="805" alt="n8n workflow canvas for the expense tracker" loading="lazy">
+          </button>
+          <figcaption>
+            <h3>Shopping expense tracker</h3>
+            <p>An n8n workflow that reads receipts with OpenAI vision or takes entries from a Telegram bot, then writes expense reports to Google Sheets.</p>
+            <p class="meta">Built with n8n, OpenAI, Google Sheets, Telegram</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3 class="more-h" id="more-h">More work</h3>
+      <table class="more" aria-labelledby="more-h">
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">What it is</th>
+            <th scope="col">Built with</th>
+            <th scope="col"><span class="sr">Link</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="choque">Choque Carro</button></th>
+            <td>Spanish-language site that connects car accident victims in California with lawyers</td>
+            <td>WordPress, Strapi</td>
+            <td><a href="https://choquecarro.com/" target="_blank" rel="noopener">choquecarro.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="ayuda">Ayuda con Lesiones</button></th>
+            <td>Spanish-language injury claims site with a step by step case evaluation form</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="corebridge">Corebridge Solutions</button></th>
+            <td>Company site for a software solutions firm</td>
+            <td>Next.js, Strapi</td>
+            <td><a href="https://www.corebridgesolutions.com/" target="_blank" rel="noopener">corebridgesolutions.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="msf">Move to South Florida</button></th>
+            <td>Pre-launch page for a relocation concierge, with an email waitlist</td>
+            <td></td>
+            <td><a href="https://www.movetosouthflorida.com/" target="_blank" rel="noopener">movetosouthflorida.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="intervention">Get an Intervention</button></th>
+            <td>Landing page with a lead form, video background and service overview</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td><a href="https://intervertion.online/" target="_blank" rel="noopener">intervertion.online</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="kevin">Kevin Sanjaya</button></th>
+            <td>Portfolio site for a UI/UX designer</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td><a href="https://kevinsanjayaa.site/" target="_blank" rel="noopener">kevinsanjayaa.site</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="putri">Putri Berlian</button></th>
+            <td>Site for a virtual assistant: services, process and contact</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td><a href="https://putriberlian.site/" target="_blank" rel="noopener">putriberlian.site</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><button type="button" data-gallery="movie">Movie List</button></th>
+            <td>Popular movies with actor details</td>
+            <td>Vue, Pinia, Tailwind</td>
+            <td><a href="https://movie-fikar-vue.web.app/" target="_blank" rel="noopener">movie-fikar-vue.web.app</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="wrap section" aria-labelledby="exp-h">
+      <div class="exp-layout">
+        <div class="exp-side">
+          <h2 id="exp-h">Experience</h2>
+          <dl class="stack">
+            <dt>Languages</dt>
+            <dd>JavaScript, TypeScript, C#, Java, Dart, Swift, SQL, HTML and CSS</dd>
+            <dt>Backend</dt>
+            <dd>Node.js, Express, .NET, Spring Boot, REST APIs</dd>
+            <dt>Frontend and mobile</dt>
+            <dd>React, Next.js, Vue, Astro, Flutter, UIKit</dd>
+            <dt>Cloud and data</dt>
+            <dd>Firebase, Google Cloud, Azure, PostgreSQL, SQL Server</dd>
+            <dt>CMS and automation</dt>
+            <dd>WordPress, Strapi, n8n, Lark</dd>
+          </dl>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <p class="when">2026 to now</p>
+            <div>
+              <h3>PT Cipta Asa Digital <span class="role">Founder</span></h3>
+              <p class="where">Indonesia</p>
+              <p>Running Ciptasa, a studio that builds websites for business owners, from the first conversation to launch.</p>
             </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="skill-category">
-            <h5><i class="fas fa-layer-group mr-2"></i>Frameworks</h5>
-            <div class="skill-badges">
-              <span class="skill-badge">Node.js / Express</span>
-              <span class="skill-badge">.NET</span>
-              <span class="skill-badge">Spring Boot</span>
-              <span class="skill-badge">React.js / Next.js</span>
-              <span class="skill-badge">Flutter</span>
-              <span class="skill-badge">n8n</span>
-              <span class="skill-badge">WordPress</span>
-              <span class="skill-badge">UIKit</span>
+          </li>
+          <li>
+            <p class="when">Jul 2026 to Oct 2026</p>
+            <div>
+              <h3>Verify8 Pte Ltd <span class="role">Full Stack Developer</span></h3>
+              <p class="where">Singapore, remote</p>
+              <ul>
+                <li>Built the company website and customer marketplace with Next.js, React, TypeScript and Node/Express</li>
+                <li>Developed REST APIs and backend services on Azure, integrating Microsoft Graph and Entra ID</li>
+                <li>Built an in-house CMS so non-technical staff can publish content</li>
+              </ul>
             </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="skill-category">
-            <h5><i class="fas fa-tools mr-2"></i>Tools</h5>
-            <div class="skill-badges">
-              <span class="skill-badge">Visual Studio</span>
-              <span class="skill-badge">VSCode</span>
-              <span class="skill-badge">Android Studio</span>
-              <span class="skill-badge">IntelliJ</span>
-              <span class="skill-badge">Xcode</span>
-              <span class="skill-badge">Git / GitHub</span>
-              <span class="skill-badge">PostgreSQL</span>
-              <span class="skill-badge">SQL Server</span>
-              <span class="skill-badge">Lark</span>
+          </li>
+          <li>
+            <p class="when">May 2026 to Oct 2026</p>
+            <div>
+              <h3>PT NEX Entertainment Technology <span class="role">Full Stack Developer</span></h3>
+              <p class="where">Tangerang, hybrid</p>
+              <ul>
+                <li>Built creator web apps and internal ops dashboards with JavaScript, Node.js and Firebase on Google Cloud</li>
+                <li>Developed serverless backend services and REST APIs across US and Indonesia deployments</li>
+                <li>Delivered frontends wired to real-time data and third-party APIs</li>
+              </ul>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">Academic Background</p>
-        <h2 class="section-title">Education</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-8 mb-4">
-          <div class="edu-card">
-            <img src="images/unhas-logo.png" alt="Universitas Hasanuddin" />
-            <div class="edu-card-body">
-              <h5>Bachelor's Degree of Mechanical Engineering</h5>
-              <p class="institution">Universitas Hasanuddin</p>
-              <p class="location"><i class="fas fa-map-marker-alt mr-1"></i>Makassar, Indonesia</p>
-              <p class="period"><i class="fas fa-calendar-alt mr-1"></i>October 2014 toMay 2019</p>
+          </li>
+          <li>
+            <p class="when">Mar 2025 to May 2026</p>
+            <div>
+              <h3>SwiftX Solutions Pte Ltd <span class="role">Full Stack Developer</span></h3>
+              <p class="where">Singapore, remote</p>
+              <ul>
+                <li>Developed and maintained web applications with .NET, C#, Java and Spring Boot</li>
+                <li>Built backend services and REST APIs for production systems</li>
+                <li>Built frontend interfaces integrated with those services</li>
+              </ul>
             </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-8 mb-4">
-          <div class="edu-card">
-            <img src="images/hactiv8-logo.png" alt="Hacktiv8" />
-            <div class="edu-card-body">
-              <h5>Fullstack Javascript Immersive</h5>
-              <p class="institution">Hacktiv8</p>
-              <p class="location"><i class="fas fa-map-marker-alt mr-1"></i>Jakarta, Indonesia</p>
-              <p class="period"><i class="fas fa-calendar-alt mr-1"></i>March 2022 toJuly 2022</p>
-              <p class="description">16-week bootcamp covering fundamental programming, fullstack JavaScript, React &
-                React Native, client-server architecture, Vue, microservices, and a final project presentation.</p>
+          </li>
+          <li>
+            <p class="when">Sep 2024 to Mar 2025</p>
+            <div>
+              <h3>Corebridge Solutions Corporation <span class="role">Frontend Engineer</span></h3>
+              <p class="where">Philippines, remote</p>
+              <ul>
+                <li>Built and maintained web applications with Next.js, Astro, Strapi and WordPress</li>
+                <li>Developed responsive, SEO-friendly interfaces and page architecture</li>
+                <li>Integrated frontends with CMS and backend APIs</li>
+              </ul>
             </div>
-          </div>
-        </div>
+          </li>
+          <li>
+            <p class="when">Sep 2024 to Mar 2025</p>
+            <div>
+              <h3>Linkbot Pte Ltd <span class="role">Software Developer</span></h3>
+              <p class="where">Singapore, remote</p>
+              <ul>
+                <li>Developed web applications with Next.js and WordPress</li>
+                <li>Built automation workflows and API integrations with n8n</li>
+                <li>Built web interfaces with Lark developer tools</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jul 2024 to Sep 2024</p>
+            <div>
+              <h3>Platon <span class="role">Backend Developer</span></h3>
+              <p class="where">Yogyakarta, remote</p>
+              <ul>
+                <li>Developed server-side applications with Express.js and PostgreSQL</li>
+                <li>Built and tuned REST APIs and database queries for production workloads</li>
+                <li>Implemented authentication, authorization and data validation</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">Sep 2022 to Dec 2024</p>
+            <div>
+              <h3>PT Wide Technologies Indonesia <span class="role">Software Engineer</span></h3>
+              <p class="where">Jakarta</p>
+              <ul>
+                <li>Developed and maintained mobile banking applications in production</li>
+                <li>Implemented secure authentication, transaction flows and client-side validation</li>
+                <li>Integrated the apps with backend services and third-party banking APIs</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
       </div>
-    </div>
-  </section>
 
-  <!-- Experience -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">Where I've worked</p>
-        <h2 class="section-title">Experience</h2>
-        <div class="section-divider"></div>
+      <div class="exp-layout before">
+        <h3 class="before-h">Before software</h3>
+        <ol class="timeline timeline-quiet">
+          <li>
+            <p class="when">Mar 2022 to Jul 2022</p>
+            <div>
+              <h3>Hacktiv8 <span class="role">Fullstack JavaScript Immersive</span></h3>
+              <p class="where">Jakarta</p>
+              <p>A 16-week bootcamp: JavaScript fundamentals, client-server architecture, React, React Native, Vue, microservices, and a final MVP.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Nov 2019 to Sep 2021</p>
+            <div>
+              <h3>PT Wings Group <span class="role">Production Supervisor</span></h3>
+              <p class="where">Makassar</p>
+              <p>Ran daily beverage production and the shop-floor team: schedules, output targets, safety, GMP and quality standards.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Oct 2014 to May 2019</p>
+            <div>
+              <h3>Universitas Hasanuddin <span class="role">Bachelor of Mechanical Engineering</span></h3>
+              <p class="where">Makassar</p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <div class="d-flex flex-column" style="gap: 1.25rem;">
+    </section>
 
-        <div class="exp-card">
-          <img src="images/swiftx_logo.jpeg" class="exp-logo" alt="SwiftX" />
-          <div class="exp-body">
-            <h4>SwiftX Solutions Pte Ltd</h4>
-            <span class="exp-role">Full Stack Developer</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>March 2025 toPresent &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Singapore, Remote</p>
-            <ul>
-              <li>Developed and maintained web applications using .NET, C#, Java, and Spring Boot</li>
-              <li>Built scalable backend services and REST APIs for production systems</li>
-              <li>Developed responsive frontend interfaces integrated with backend services</li>
-              <li>Optimized performance, reliability, and production stability</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <img src="images/corebridge_logo.jpeg" class="exp-logo" alt="Corebridge" />
-          <div class="exp-body">
-            <h4>Corebridge Solutions Corporation</h4>
-            <span class="exp-role">Frontend Engineer</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>September 2024 toMarch 2025 &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Philippine, Remote</p>
-            <ul>
-              <li>Built and maintained high-performance web applications using Next.js, Astro, Strapi, and WordPress
-              </li>
-              <li>Developed responsive, SEO-optimized user interfaces and page architectures</li>
-              <li>Integrated frontend applications with CMS and backend APIs</li>
-              <li>Optimized performance, accessibility, and UI consistency across devices</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <img src="images/linkbot_logo.jpeg" class="exp-logo" alt="Linkbot" />
-          <div class="exp-body">
-            <h4>Linkbot Pte Ltd</h4>
-            <span class="exp-role">Software Developer</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>September 2024 toMarch 2025 &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Singapore, Remote</p>
-            <ul>
-              <li>Developed scalable web applications using Next.js and WordPress</li>
-              <li>Built automation workflows and API integrations using n8n</li>
-              <li>Created responsive web interfaces using Lark Developer Tools</li>
-              <li>Collaborated with clients to deliver production-ready solutions</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <img src="images/platon_logo.jpeg" class="exp-logo" alt="Platon" />
-          <div class="exp-body">
-            <h4>Platon</h4>
-            <span class="exp-role">Backend Developer (Freelance)</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>July 2024 toSeptember 2024 &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Yogyakarta, Remote</p>
-            <ul>
-              <li>Developed and maintained server-side applications using Express.js and PostgreSQL</li>
-              <li>Built and optimized REST APIs and database queries for production workloads</li>
-              <li>Implemented authentication, authorization, and data validation mechanisms</li>
-              <li>Integrated backend services with frontend applications and third-party APIs</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <img src="images/wide-logo.jpeg" class="exp-logo" alt="Wide Technologies" />
-          <div class="exp-body">
-            <h4>PT. Wide Technologies Indonesia</h4>
-            <span class="exp-role">Software Engineer</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>September 2022 toDecember 2024 &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Jakarta, Indonesia</p>
-            <ul>
-              <li>Developed and maintained mobile banking applications used in production environments</li>
-              <li>Implemented secure authentication, transaction UI flows, and client-side validations</li>
-              <li>Integrated mobile applications with backend services and third-party banking APIs</li>
-              <li>Fixed production issues and optimized performance, stability, and security</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <img src="images/wings-logo.png" class="exp-logo" alt="Wings Group" />
-          <div class="exp-body">
-            <h4>PT. Wings Group</h4>
-            <span class="exp-role">Production Supervisor</span>
-            <p class="exp-meta"><i class="fas fa-calendar-alt mr-1"></i>November 2019 toSeptember 2021 &nbsp;·&nbsp; <i
-                class="fas fa-map-marker-alt mr-1"></i>Makassar, Indonesia</p>
-            <ul>
-              <li>Supervised daily beverage production operations and shop-floor staff</li>
-              <li>Enforced safety, GMP, and quality assurance standards on production lines</li>
-              <li>Managed production schedules, workflow, and output targets</li>
-            </ul>
-          </div>
-        </div>
-
+    <!-- Contact -->
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Have a role or a project in mind?</h2>
+        <p class="lede">Email is the fastest way to reach me.</p>
+        <p class="email-line">
+          <a class="email" href="mailto:fikarsuwardi@gmail.com">fikarsuwardi@gmail.com</a>
+          <button class="copy" type="button" data-copy="fikarsuwardi@gmail.com">Copy email</button>
+        </p>
+        <ul class="elsewhere">
+          <li><a href="https://www.linkedin.com/in/zulfikar-suwardi/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/fikarsuwardi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.ciptasa.com/" target="_blank" rel="noopener">ciptasa.com</a></li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">What I've built</p>
-        <h2 class="section-title">Projects</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="row" id="project-cards"></div>
-    </div>
-  </section>
-
-  <!-- Modal -->
-  <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-      <div class="modal-content" style="background: transparent; border: none;">
-        <div class="modal-body p-0 position-relative">
-          <img src="" class="img-fluid rounded" id="modalImage" alt="Preview" style="width:100%;">
-          <button id="modalPrev" style="
-            position:absolute; left:0; top:50%; transform:translateY(-50%);
-            background:rgba(0,0,0,0.5); border:none; color:#fff;
-            width:2.5rem; height:2.5rem; border-radius:0 6px 6px 0;
-            font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
-          "><i class="fas fa-chevron-left"></i></button>
-          <button id="modalNext" style="
-            position:absolute; right:0; top:50%; transform:translateY(-50%);
-            background:rgba(0,0,0,0.5); border:none; color:#fff;
-            width:2.5rem; height:2.5rem; border-radius:6px 0 0 6px;
-            font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
-          "><i class="fas fa-chevron-right"></i></button>
-          <div id="modalCounter" style="
-            position:absolute; bottom:0.5rem; left:50%; transform:translateX(-50%);
-            background:rgba(0,0,0,0.5); color:#fff; font-size:0.75rem;
-            padding:0.2rem 0.65rem; border-radius:20px;
-          "></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="container">
-      <h2>Let's Work Together</h2>
-      <p>Have a project in mind or just want to say hi? My inbox is always open.</p>
-      <a class="btn btn-primary" href="mailto:fikarsuwardi@gmail.com">
-        <i class="fas fa-envelope mr-2"></i>Send Me an Email
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-dark text-center py-4">
-    <div class="container">
-      <a href="https://www.linkedin.com/in/zulfikar-suwardi/" target="_blank" class="text-white mx-3">
-        <i class="fab fa-linkedin fa-2x"></i>
-      </a>
-      <a href="https://github.com/fikarsuwardi" target="_blank" class="text-white mx-3">
-        <i class="fab fa-github fa-2x"></i>
-      </a>
-      <p class="mt-3">&copy; 2026 Fikar Suwardi. All rights reserved.</p>
-    </div>
+  <footer class="foot wrap">
+    <p>&copy; 2026 Zulfikar Suwardi</p>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <p id="viewer-title" class="viewer-title"></p>
+      <p class="viewer-count" aria-live="polite"></p>
+      <button class="viewer-btn" type="button" data-act="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="viewer-stage">
+      <button class="viewer-btn viewer-prev" type="button" data-act="prev" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img class="viewer-img" alt="">
+      <button class="viewer-btn viewer-next" type="button" data-act="next" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 

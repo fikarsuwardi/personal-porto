@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/.*/**",
+      ".github/**",
+      ".git/**",
+      "**/node_modules/**",
+      "cv.txt",
+      "CNAME",
+      "images/project/**",
+      "images/*.jpeg",
+      "images/*.jpg",
+      "images/*.png"
+    ],
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "**/*.@(webp|svg|jpg|png)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      }
+    ]
+  }
+}
